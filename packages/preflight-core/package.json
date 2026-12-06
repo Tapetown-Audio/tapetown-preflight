@@ -1,0 +1,51 @@
+{
+  "name": "@tapetown-audio/preflight-core",
+  "version": "1.0.0",
+  "description": "Zero-dependency browser-local WAV/AIFF multitrack and stereo master pre-flight audio analyzer by Tapetown Studio.",
+  "author": {
+    "name": "Tapetown Studio (Rasmus Bredvig & Gustav Scheel)",
+    "url": "https://www.tapetownstudio.com/"
+  },
+  "contributors": [
+    {
+      "name": "Rasmus Bredvig",
+      "url": "https://www.tapetownstudio.com/rasmus-bredvig"
+    },
+    {
+      "name": "Gustav Scheel",
+      "url": "https://www.tapetownstudio.com/gustav-scheel"
+    }
+  ],
+  "homepage": "https://prep.tapetownstudio.com/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tapetown-audio/tapetown-preflight.git",
+    "directory": "packages/preflight-core"
+  },
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "files": [
+    "src/"
+  ],
+  "scripts": {
+    "test": "node --test test/preflight-core.test.js"
+  },
+  "keywords": [
+    "audio",
+    "wav",
+    "aiff",
+    "multitrack",
+    "stems",
+    "mixing",
+    "mastering",
+    "preflight"
+  ],
+  "license": "MIT"
+}

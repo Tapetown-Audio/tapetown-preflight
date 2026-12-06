@@ -1,0 +1,12 @@
+{
+  "name": "tapetown-preflight",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser-local Multitrack & Master Pre-Flight Checker (prep.tapetownstudio.com) and reusable @tapetown/preflight-core engine.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test packages/preflight-core/test/preflight-core.test.js",
+    "build": "node site/build.mjs",
+    "dev": "node site/build.mjs && python3 -m http.server 8788 --directory site/public"
+  }
+}

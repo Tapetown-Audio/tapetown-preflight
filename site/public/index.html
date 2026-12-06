@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multitrack &amp; Master Pre-Flight Checker | Tapetown Studio</title>
+<meta name="description" content="Free browser-local pre-flight checker for WAV and AIFF multitracks and stereo mixes. Check sample rates, track alignment, dual-mono files, clipping, headroom, and DC offset without uploading audio.">
+<link rel="canonical" href="https://prep.tapetownstudio.com/">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tapetown Studio">
+<meta property="og:title" content="Multitrack &amp; Master Pre-Flight Checker">
+<meta property="og:description" content="Check WAV and AIFF multitracks or stereo mixes directly in your browser before sending files to mixing or mastering. Zero uploads, zero accounts.">
+<meta property="og:url" content="https://prep.tapetownstudio.com/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Multitrack &amp; Master Pre-Flight Checker | Tapetown Studio">
+<meta name="twitter:description" content="Browser-local WAV and AIFF pre-flight checker for mixing multitracks and stereo mixes for mastering. Zero uploads.">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/hanken-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.tapetownstudio.com/#organization",
+      "name": "Tapetown Studio",
+      "alternateName": ["Tapetown", "TapeTown"],
+      "url": "https://www.tapetownstudio.com/",
+      "logo": "https://static.wixstatic.com/media/e386b1_4312bd4026a142abb2116891d058d692~mv2.png",
+      "description": "Independent mixing, mastering, and live recording studio in Denmark with a mix studio in central Aarhus, a recording studio on Djursland, and The Reserve at Friland on Djursland inside Mols Bjerge National Park opening in 2027.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Aarhus",
+        "addressCountry": "DK"
+      },
+      "sameAs": [
+        "https://www.youtube.com/@Tapetown",
+        "https://www.instagram.com/_tapetown_/",
+        "https://www.facebook.com/Tapetown/",
+        "https://www.discogs.com/label/1115952-Tapetown-Studio",
+        "https://www.wikidata.org/wiki/Q141609879",
+        "https://musicbrainz.org/place/3ca874cb-f20a-45b9-a1b9-62f84a5beb29"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.tapetownstudio.com/#rasmus-bredvig",
+      "name": "Rasmus Bredvig",
+      "jobTitle": "Producer and mixing engineer",
+      "url": "https://www.tapetownstudio.com/rasmus-bredvig",
+      "worksFor": { "@id": "https://www.tapetownstudio.com/#organization" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.tapetownstudio.com/#gustav-scheel",
+      "name": "Gustav Scheel",
+      "jobTitle": "Mixing and mastering engineer",
+      "url": "https://www.tapetownstudio.com/gustav-scheel",
+      "worksFor": { "@id": "https://www.tapetownstudio.com/#organization" }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://prep.tapetownstudio.com/#app",
+      "name": "Multitrack & Master Pre-Flight Checker",
+      "url": "https://prep.tapetownstudio.com/",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "browserRequirements": "Requires a modern browser with File API support",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Free browser-local WAV and AIFF audio pre-flight checker for bands preparing multitracks for mixing or stereo mixes for mastering. Files stay on your computer and are never uploaded.",
+      "featureList": [
+        "WAV and AIFF sample rate and bit depth verification",
+        "Cross-track sample rate mismatch detection",
+        "Lossy MP3, M4A, and OGG detection",
+        "Multitrack duration and consolidation alignment check",
+        "Dual-mono stereo track detection",
+        "Sample peak and consecutive full-scale digital clipping scan",
+        "Mastering headroom, active RMS, short-term RMS, and crest factor analysis",
+        "DC offset and silent track detection",
+        "Generic DAW track name and rough mix reminders",
+        "Copyable plain-text pre-flight report"
+      ],
+      "publisher": { "@id": "https://www.tapetownstudio.com/#organization" },
+      "author": { "@id": "https://www.tapetownstudio.com/#organization" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://prep.tapetownstudio.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are my audio files uploaded to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. All WAV and AIFF parsing and PCM analysis run locally inside your browser using chunked file reads. Your audio files never leave your computer, and the site uses no accounts, tracking cookies, or analytics scripts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What sample rate and bit depth should I export for mixing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Export every track at your recording session's native sample rate (such as 44.1 kHz, 48 kHz, 88.2 kHz, or 96 kHz) and 24-bit WAV or AIFF (32-bit float also works). Never upsample, and keep every track in the song at one consistent sample rate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do all multitracks need to be the exact same length?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "When every track is consolidated from bar 1 beat 1 (00:00.000) to the same end point, your mixing engineer can drop the folder into any DAW and every instrument lines up immediately without guesswork or timing errors."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why should mono instruments be exported as mono files instead of stereo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A mono source exported as a stereo WAV creates a dual-mono file where Left and Right are identical. That doubles upload size, clutters the mix session, and can trigger stereo pan-law differences in a mixing DAW."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much headroom should I leave before sending a stereo mix to mastering?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bypass any brickwall limiter on your master bus and aim for peaks between -6 dBFS and -3 dBFS in a 24-bit or 32-bit float WAV or AIFF file. Clean unclipped mixes peaking below -1 dBFS with healthy dynamic range also work fine."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use this pre-flight report when sending files to any studio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Click Copy pre-flight report to copy a plain-text summary of your sample rate, bit depth, alignment, and headroom checks that you can paste into an email to any mixing or mastering engineer."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">skip to the content</a>
+<div class="page">
+<div class="wrap">
+
+<header class="site-head">
+  <div>
+    <a class="site-name" href="/">Multitrack &amp; Master Pre-Flight</a>
+    <div class="tagline">browser-local file check before mixing or mastering</div>
+  </div>
+  <nav class="site-nav" aria-label="Main">
+    <a href="#content">checker</a>
+    <a href="#mixing-guide">mixing prep</a>
+    <a href="#mastering-guide">mastering prep</a>
+    <a href="#faq">faq</a>
+  </nav>
+</header>
+
+<main id="content">
+<section class="block lead" aria-labelledby="tool-heading">
+  <h1 class="intro" id="tool-heading">Check your multitracks or stereo mix before sending them to an engineer.</h1>
+  <p class="sub-intro">Drop a song folder of WAV/AIFF stems or a stereo mix bounce. Catches sample rate mismatches, unconsolidated track lengths, dual-mono stereo files, digital clipping, bus limiting, DC offset, and silent tracks in seconds.</p>
+
+  <div class="controls-row" role="group" aria-label="Check mode">
+    <span class="controls-label">mode</span>
+    <button type="button" class="mode-btn" data-mode="auto" aria-pressed="true">Auto-detect</button>
+    <button type="button" class="mode-btn" data-mode="multitrack" aria-pressed="false">Multitracks / Stems for Mixing</button>
+    <button type="button" class="mode-btn" data-mode="mastering" aria-pressed="false">Stereo Mix for Mastering</button>
+  </div>
+
+  <div class="dropzone" id="dropzone" tabindex="0" role="region" aria-label="Audio file drop area">
+    <div class="dropzone-title">Drop WAV or AIFF files, or an entire song folder</div>
+    <div class="dropzone-hint">Handles large 16-bit, 24-bit, and 32-bit float files in streaming chunks without crashing browser memory.</div>
+    <div class="dropzone-actions">
+      <button type="button" class="btn btn-primary" id="pick-files-btn">Select audio files</button>
+      <button type="button" class="btn" id="pick-folder-btn">Select song folder</button>
+    </div>
+    <input type="file" id="file-input" multiple accept=".wav,.bwf,.aif,.aiff,.aifc,.flac,.mp3,.m4a,.ogg,audio/*" hidden>
+    <input type="file" id="folder-input" webkitdirectory directory multiple hidden>
+  </div>
+
+  <p class="privacy-note">Runs 100% locally in your browser. Zero file uploads, zero accounts, zero tracking cookies.</p>
+
+  <div class="progress-box" id="progress-box" hidden aria-live="polite">
+    <div class="progress-meta">
+      <span id="progress-label">Scanning files...</span>
+      <span id="progress-pct">0%</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+  </div>
+</section>
+
+<section class="block" id="results-section" hidden aria-live="polite">
+  <h2 class="label-h">pre-flight results</h2>
+
+  <div class="summary-bar" id="summary-bar">
+    <div>
+      <div class="verdict-head">
+        <span class="badge" id="verdict-badge">PASS</span>
+        <h3 class="verdict-title" id="verdict-title">Files look ready</h3>
+      </div>
+      <div class="summary-stats" id="summary-stats"></div>
+    </div>
+    <div class="summary-actions">
+      <button type="button" class="btn btn-primary" id="copy-report-btn">Copy pre-flight report</button>
+      <button type="button" class="btn" id="download-report-btn">Download .txt</button>
+      <button type="button" class="btn" id="clear-btn">Clear</button>
+    </div>
+  </div>
+
+  <div class="issues-list" id="batch-issues" hidden></div>
+
+  <div class="files-toolbar">
+    <div class="controls-row" style="margin-bottom:0" role="group" aria-label="Filter files">
+      <span class="controls-label">show</span>
+      <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All (<span id="count-all">0</span>)</button>
+      <button type="button" class="filter-btn" data-filter="issues" aria-pressed="false">Issues (<span id="count-issues">0</span>)</button>
+      <button type="button" class="filter-btn" data-filter="pass" aria-pressed="false">Passed (<span id="count-pass">0</span>)</button>
+    </div>
+    <span class="small muted" id="mode-indicator"></span>
+  </div>
+
+  <div class="table-wrap">
+    <table class="files-table">
+      <thead id="files-thead"></thead>
+      <tbody id="files-tbody"></tbody>
+    </table>
+  </div>
+
+  <div class="ignored-note" id="ignored-note" hidden></div>
+
+  <div class="routing-box" id="routing-box">
+    <p class="routing-lead">Files look ready? Send your rough mix to Tapetown Studio for a personal quote (DKK, EUR, or USD):</p>
+    <div class="routing-grid">
+      <div class="routing-card">
+        <div class="routing-name">Rasmus Bredvig</div>
+        <div class="routing-role">Producer and mixing engineer</div>
+        <p class="small">Raw, live, indie rock, post-punk, shoegaze, alternative, and live albums.</p>
+        <div class="routing-links">
+          <a href="https://www.tapetownstudio.com/online-mixing">Online mixing</a>
+          <a href="https://www.tapetownstudio.com/live-recording-mixing">Live album mixing</a>
+          <a href="https://www.tapetownstudio.com/rasmus-bredvig">Profile</a>
+        </div>
+      </div>
+      <div class="routing-card">
+        <div class="routing-name">Gustav Scheel</div>
+        <div class="routing-role">Mixing and mastering engineer</div>
+        <p class="small">Indie folk, Americana, indie pop, alternative mixing, and dynamic mastering.</p>
+        <div class="routing-links">
+          <a href="https://www.tapetownstudio.com/folk-country-mixing">Folk &amp; Americana mixing</a>
+          <a href="https://www.tapetownstudio.com/online-mastering">Online mastering</a>
+          <a href="https://www.tapetownstudio.com/gustav-scheel">Profile</a>
+        </div>
+      </div>
+    </div>
+    <p class="small muted">Every project is quoted individually after hearing a rough mix. Mastering is handled in-house (Gustav Scheel), and with Emil Thomsen at ET Mastering.</p>
+  </div>
+</section>
+
+<section class="block prose" id="mixing-guide">
+  <h2 class="label-h">guide 01</h2>
+  <h2>How to export multitracks for mixing</h2>
+  <p>Export every track in the song as an uncompressed 24-bit WAV or AIFF file starting at bar 1 beat 1 (00:00.000) and ending at the exact same bar, at your session's native sample rate.</p>
+  <ul class="dash">
+    <li><strong>Consolidate every track to the exact same start and end point:</strong> Even a tambourine hit in the last chorus needs silence printed from 00:00.000 so every stem snaps into place automatically in any DAW.</li>
+    <li><strong>Keep one sample rate across the whole song:</strong> Export at the rate you recorded at (44.1, 48, 88.2, or 96 kHz). Do not upsample, and never mix 44.1 kHz and 48 kHz files in one folder.</li>
+    <li><strong>Use mono files for mono sources:</strong> Export kick, snare, bass, mono guitar mics, and lead vocals as mono files rather than dual-mono stereo files. Keep true stereo tracks (overheads, stereo synths, stereo room mics) as stereo.</li>
+    <li><strong>Label tracks clearly by instrument:</strong> Replace default DAW names like <code>Audio 1.wav</code> with clear names such as <code>01_Kick_In.wav</code>, <code>04_Bass_DI.wav</code>, and <code>12_Lead_Vox.wav</code>.</li>
+    <li><strong>Bypass master bus limiters and print intentional character separately:</strong> Turn off mix-bus limiting before exporting stems. If a guitar amp sim, tape echo, or heavy fuzz defines the part, print it (or include both dry and wet).</li>
+    <li><strong>Include your rough mix and session notes:</strong> Drop a rough mix bounce into the folder along with tempo (BPM) and any reference notes so the engineer hears your balance and feel right away.</li>
+  </ul>
+</section>
+
+<section class="block prose" id="mastering-guide">
+  <h2 class="label-h">guide 02</h2>
+  <h2>How to prepare a stereo mix for mastering</h2>
+  <p>Bounce a single 2-channel stereo WAV or AIFF at your mix session's native sample rate and 24-bit (or 32-bit float) with no master bus limiter, no dither, and peaks sitting cleanly below -1 dBFS (around -6 to -3 dBFS).</p>
+  <ul class="dash">
+    <li><strong>Bypass brickwall limiters on the master bus:</strong> Leave loudness to mastering. If you mixed into gentle bus glue compression that shapes the groove, keep that compressor on, but turn off final limiting and clipping.</li>
+    <li><strong>Aim for natural headroom and dynamics:</strong> Peaks between -6 dBFS and -3 dBFS with healthy crest factor leave room for analogue and digital mastering EQ without fighting squashed transients.</li>
+    <li><strong>Stay at native sample rate and 24-bit or 32-bit float:</strong> Do not downsample to 44.1 kHz / 16-bit or apply dither before mastering. Mastering handles final sample-rate conversion and dither for each release format (streaming, vinyl, cassette).</li>
+    <li><strong>Leave clean heads and tails:</strong> Avoid chopping off reverb decay or the first transient. Leave half a second of quiet room before the downbeat and let the final note fade naturally.</li>
+    <li><strong>Listen once to the bounced WAV from start to finish:</strong> Catch accidental mutes, clicks, DC offset, or mono switches before uploading.</li>
+  </ul>
+</section>
+
+<section class="block prose" id="faq">
+  <h2 class="label-h">questions</h2>
+  <h2>Frequently asked questions</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <h3 class="faq-q">Are my audio files uploaded to a server?</h3>
+      <p class="faq-a">No. Every header read and PCM sample scan happens inside your own browser using small streaming file slices. Audio files never leave your computer, and no accounts, cookies, or analytics scripts are loaded.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">What file formats does the checker support?</h3>
+      <p class="faq-a">Full header and PCM waveform analysis works on uncompressed WAV (16-bit, 24-bit, 32-bit int, 32-bit float, WAVE_FORMAT_EXTENSIBLE, BWF, RF64) and AIFF/AIFC files. Lossy MP3, M4A, and OGG files are detected and flagged immediately.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">Why does it flag dual-mono stereo files?</h3>
+      <p class="faq-a">When a mono mic or DI track is exported as stereo, Left and Right carry identical audio. That doubles upload size, adds clutter to the mix session, and can behave differently under a DAW's stereo pan law.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">How does the mastering check spot a bus limiter?</h3>
+      <p class="faq-a">In Mastering mode, the analyzer measures sample peak, consecutive full-scale clips (3 or more samples at 0 dBFS), gated active RMS, loudest 3-second short-term RMS, and crest factor. A loud short-term RMS paired with a small gap between peak and RMS points to a limiter still active on the mix bus.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">Will this crash my browser on a 40-track 96 kHz album session?</h3>
+      <p class="faq-a">No. Files are scanned sequentially in 4 MB streaming slices rather than decoded all at once into RAM, so multi-gigabyte 24-bit and 32-bit float sessions stay light on memory.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">Can I share the report with any engineer?</h3>
+      <p class="faq-a">Yes. Use Copy pre-flight report to get a plain-text summary of your session specs and any flagged tracks that you can paste into an email or upload note for any studio.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-links">
+    <a href="https://www.tapetownstudio.com/">Tapetown Studio</a>
+    <a href="https://www.tapetownstudio.com/online-mixing">Online mixing</a>
+    <a href="https://www.tapetownstudio.com/online-mastering">Online mastering</a>
+    <a href="https://sessions.tapetownstudio.com/">Sessions</a>
+    <a href="https://indielabels.tapetownstudio.com/">Indie Label Directory</a>
+    <a href="https://vinylpressing.tapetownstudio.com/">Vinyl Pressing Directory</a>
+    <a href="https://cassetteduplication.tapetownstudio.com/">Cassette Duplication Directory</a>
+    <a href="https://thereserve.dk/">The Reserve (2027)</a>
+  </div>
+  <p>Made by <a href="https://www.tapetownstudio.com/">Tapetown Studio</a>: mix studio in central Aarhus (open and operating), recording studio on Djursland, and building <a href="https://thereserve.dk/">The Reserve</a> at Friland on Djursland inside Mols Bjerge National Park (about 30 minutes from Aarhus, under 10 minutes from Aarhus Airport), opening in 2027.</p>
+</footer>
+
+</div>
+</div>
+</body>
+</html>
