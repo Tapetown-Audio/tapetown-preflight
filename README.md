@@ -1,5 +1,7 @@
 # tapetown-preflight
 
+Pre-Flight reads the WAV or AIFF files you are about to send for mixing or mastering and lists what will cause trouble: mixed sample rates, tracks of different length, clipping, dual-mono files, DC offset and silent tracks. Use it at [prep.tapetownstudio.com](https://prep.tapetownstudio.com/).
+
 Browser-local **Multitrack & Master Pre-Flight Checker** (`prep.tapetownstudio.com`) and reusable `@tapetown/preflight-core` analysis library for `artists.tapetownstudio.com`.
 
 ## Repository layout
